@@ -29,10 +29,10 @@ class FaceDetector(context: Context) : Loggable {
         private const val INPUT_SIZE = 128
         private const val NUM_BOXES = 896
         private const val NUM_COORDS = 16
-        private const val SCORE_THRESHOLD = 0.5f
+        private const val SCORE_THRESHOLD = 0.4f
         private const val NMS_THRESHOLD = 0.3f
-        private const val MIN_FACE_SIZE = 40f
-        private const val FACE_PADDING = 0.15f
+        private const val MIN_FACE_SIZE = 32f
+        private const val FACE_PADDING = 0.18f
     }
 
     data class Detection(

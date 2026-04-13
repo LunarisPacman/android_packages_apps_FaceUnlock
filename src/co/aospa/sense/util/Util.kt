@@ -7,7 +7,7 @@ import android.util.Log
 object Util {
     private const val TAG = "Sense:Utils"
 
-    const val IS_DEBUG_LOGGING = true
+    const val IS_DEBUG_LOGGING = false
     private const val PROPERTY_FACEUNLOCK_AVAILABLE = "property_faceunlock_available"
 
     fun isFaceUnlockAvailable(context: Context?): Boolean {

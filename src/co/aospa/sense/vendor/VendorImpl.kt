@@ -169,8 +169,7 @@ class VendorImpl(private val context: Context) : Loggable {
 
     companion object {
         private const val ENROLL_COUNT = 5
-        private const val ENROLL_COOLDOWN_MS = 800L
-        private const val FRAME_INTERVAL_MS = 1250L
-        private const val FACE_MATCH_THRESHOLD = 0.5f
+        private const val FRAME_INTERVAL_MS = 650L
+        private const val FACE_MATCH_THRESHOLD = 0.42f
     }
 }

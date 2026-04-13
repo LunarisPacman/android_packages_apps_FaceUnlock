@@ -75,6 +75,6 @@ class FaceRecognition(
     }
 
     companion object {
-        private const val THRESHOLD = 0.4f
+        private const val THRESHOLD = 0.36f
     }
 }

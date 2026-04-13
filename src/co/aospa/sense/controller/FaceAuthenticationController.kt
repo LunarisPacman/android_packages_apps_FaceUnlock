@@ -46,6 +46,11 @@ class FaceAuthenticationController(
             if (result != MSG_UNLOCK_FACE_NOT_FOUND) {
                 faceDetectedDuringSession = true
                 handler?.removeMessages(MSG_TIME_OUT_NO_FACE)
+                handler?.removeMessages(MSG_TIME_OUT_WITH_FACE)
+                handler?.sendEmptyMessageDelayed(
+                    MSG_TIME_OUT_WITH_FACE,
+                    MATCH_TIME_OUT_WITH_FACE_MS
+                )
             }
 
             cameraService?.resetProcessing()
@@ -69,6 +74,7 @@ class FaceAuthenticationController(
         cameraService?.start(frameCallback)
 
         handler?.sendEmptyMessageDelayed(MSG_TIME_OUT_NO_FACE, MATCH_TIME_OUT_NO_FACE_MS)
+        handler?.removeMessages(MSG_TIME_OUT_WITH_FACE)
         handler?.sendEmptyMessageDelayed(MSG_TIME_OUT_WITH_FACE, MATCH_TIME_OUT_WITH_FACE_MS)
     }
 
@@ -106,8 +112,8 @@ class FaceAuthenticationController(
         private const val TAG = "FaceAuthController"
         private const val MSG_TIME_OUT_NO_FACE = 1
         private const val MSG_TIME_OUT_WITH_FACE = 2
-        private const val MATCH_TIME_OUT_NO_FACE_MS = 3000L
-        private const val MATCH_TIME_OUT_WITH_FACE_MS = 4800L
+        private const val MATCH_TIME_OUT_NO_FACE_MS = 4500L
+        private const val MATCH_TIME_OUT_WITH_FACE_MS = 7000L
     }
 
 }

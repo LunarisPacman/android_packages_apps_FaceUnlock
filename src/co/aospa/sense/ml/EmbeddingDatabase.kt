@@ -18,7 +18,6 @@ class EmbeddingDatabase(context: Context) : Loggable {
 
     private val embeddings: MutableMap<Int, MutableList<FloatArray>> = mutableMapOf()
     private val lock = Any()
-    private val scope = CoroutineScope(Dispatchers.IO)
     private val filesDir = context.filesDir
 
     init {
@@ -55,7 +54,7 @@ class EmbeddingDatabase(context: Context) : Loggable {
     }
 
     fun reload() {
-        scope.launch { synchronized(lock) { load() } }
+        synchronized(lock) { load() }
     }
 
     private fun saveEmbeddingToFile(userId: Int, embedding: FloatArray) {

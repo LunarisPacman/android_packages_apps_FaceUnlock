@@ -177,6 +177,6 @@ class AntiSpoofModel(context: Context) : Loggable {
         const val ROUTE_INDEX = 6
 
         const val LAPLACE_THRESHOLD = 50
-        const val LAPLACIAN_THRESHOLD = 500
+        const val LAPLACIAN_THRESHOLD = 350
     }
 }
